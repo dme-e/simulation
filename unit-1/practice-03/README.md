@@ -67,4 +67,4 @@ La diferencia con la teoría aumenta cuando `λ` se acerca a `μ`, porque el sis
 
 ## Uso de IA
 
-Se usó IA como apoyo para organizar el proyecto en modelo, vista y controlador, escribir la primera versión del código y redactar este README.
+Se usó IA como apoyo para mejorar la redacción del informe y para redactar este README. No se usó para escribir el código ni para ejecutar la simulación.
