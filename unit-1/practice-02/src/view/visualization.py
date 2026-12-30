@@ -78,3 +78,27 @@ class Visualization:
             fig.savefig(save_path, dpi=150)
 
         return fig
+
+    def show_rates(
+        self,
+        curves: dict[float, list[dict[str, float]]],
+        save_path: Path | str | None = None,
+    ) -> plt.Figure:
+        """Plot growth and decline curves, one per rate r."""
+        fig, ax = plt.subplots(figsize=(10, 6))
+        for r, points in curves.items():
+            ax.plot(
+                [p["tiempo"] for p in points],
+                [p["poblacion"] for p in points],
+                marker="o",
+                label=f"r = {r:+.2f}",
+            )
+        ax.set_title("Influencia de la tasa r: crecimiento y decrecimiento")
+        ax.set_xlabel("Tiempo")
+        ax.set_ylabel("Población")
+        ax.grid(True, alpha=0.3)
+        ax.legend()
+        fig.tight_layout()
+        if save_path is not None:
+            fig.savefig(save_path, dpi=150)
+        return fig

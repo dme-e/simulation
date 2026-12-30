@@ -1,0 +1,7 @@
+# Dependencias de todas las prácticas en Python (Python 3.11 o superior)
+numpy>=2.0
+scipy>=1.14
+pandas>=2.2
+matplotlib>=3.8
+simpy>=4.1
+pytest>=8.0

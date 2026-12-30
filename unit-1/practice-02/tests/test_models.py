@@ -31,9 +31,9 @@ class TestSimulationConfig:
         with pytest.raises(ValueError, match="P0 must be positive"):
             SimulationConfig(P0=0, r=0.1, sigma=10, dt=0.1, tiempo=5, DATOS=(100, 110, 120, 130, 140, 150))
 
-    def test_config_validation_non_negative_r(self):
-        with pytest.raises(ValueError, match="r must be non-negative"):
-            SimulationConfig(P0=1000, r=-0.1, sigma=10, dt=0.1, tiempo=5, DATOS=(100, 110, 120, 130, 140, 150))
+    def test_config_validation_r_greater_than_minus_one(self):
+        with pytest.raises(ValueError, match="r must be greater than -1"):
+            SimulationConfig(P0=1000, r=-1, sigma=10, dt=0.1, tiempo=5, DATOS=(100, 110, 120, 130, 140, 150))
 
     def test_config_validation_non_negative_sigma(self):
         with pytest.raises(ValueError, match="sigma must be non-negative"):
@@ -218,3 +218,11 @@ class TestVisualization:
 
 if __name__ == "__main__":
     pytest.main([__file__, "-v"])
+
+
+class TestRateInfluence:
+    def test_negative_rate_decreases_and_positive_rate_increases(self):
+        curves = SimulationController().run_rates((-0.10, 0.0, 0.10))
+        assert curves[-0.10][-1]["poblacion"] < 1000
+        assert curves[0.0][-1]["poblacion"] == 1000
+        assert curves[0.10][-1]["poblacion"] > 1000

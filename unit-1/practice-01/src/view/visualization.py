@@ -15,9 +15,9 @@ class Visualization:
     """
 
     _THRESHOLDS = (
-        (0.40, "Baja posibilidad"),
-        (0.60, "Lluvia probable"),
-        (0.75, "Lluvia"),
+        (0.40, "Baja posibilidad (I ≥ 0.40)", "tab:green"),
+        (0.60, "Lluvia probable (I ≥ 0.60)", "tab:orange"),
+        (0.75, "Lluvia (I ≥ 0.75)", "tab:red"),
     )
 
     def show_results(
@@ -47,9 +47,9 @@ class Visualization:
         times = [result["time"] for result in results]
         indexes = [result["index"] for result in results]
 
-        ax.plot(times, indexes, marker="o")
-        for threshold, label in self._THRESHOLDS:
-            ax.axhline(threshold, linestyle="--", label=label)
+        ax.plot(times, indexes, marker="o", label="Índice I")
+        for threshold, label, color in self._THRESHOLDS:
+            ax.axhline(threshold, linestyle="--", color=color, label=label)
 
         ax.set_title(title)
         ax.set_xlabel("Hora")

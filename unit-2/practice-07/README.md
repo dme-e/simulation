@@ -1,108 +1,64 @@
-# Práctica 07 - Estimación de resultados mediante el método de Monte Carlo
+# Práctica 07: Estimación de π con Monte Carlo
 
-Estimación de **π** mediante el método de Monte Carlo, con dos implementaciones
-(Python y Java) organizadas con el patrón **Modelo - Vista - Controlador (MVC)**
-y una comparación de resultados y tiempos de ejecución.
+**Informe:** [APE_07_DOMENICA_ROJAS.pdf](APE_07_DOMENICA_ROJAS.pdf)
 
-## Modelo matemático
+Estima el valor de π con puntos aleatorios y estudia cómo cambia el error según la cantidad de puntos. Está programado en **Python** y en **Java**.
 
-Se generan `N` puntos aleatorios uniformes dentro del cuadrado `[-1, 1] x [-1, 1]`
-con un círculo inscrito de radio 1. Se cuenta cuántos puntos caen dentro del
-círculo (`Nc`, con `x² + y² ≤ 1`):
+## Modelo
+
+Se generan `N` puntos uniformes en el cuadrado [−1, 1] × [−1, 1] y se cuentan los que caen dentro del círculo de radio 1 (`x² + y² ≤ 1`):
 
 ```text
-π ≈ 4 · (Nc / N)
+π ≈ 4 · Nc / N
 ```
 
-Tamaños de muestra ejecutados: **1 000, 10 000, 100 000 y 1 000 000** de puntos.
+Python incluye una réplica del generador `java.util.Random`. Con la misma semilla (2026), ambos programas generan los mismos puntos.
 
-## Misma secuencia en Python y Java
+## Ejecución
 
-La guía pide que ambas implementaciones "produzcan la misma secuencia cuando
-utilizan los mismos parámetros". Para lograrlo, la implementación en Python
-incluye `GeneradorJava`, una réplica exacta del generador `java.util.Random`
-(LCG de 48 bits con las mismas fórmulas de muestreo). Con la misma semilla,
-ambos programas generan los mismos puntos y, por lo tanto, el mismo `Nc` y la
-misma estimación de π.
+Antes de empezar, activa el entorno e instala las dependencias como indica el [README principal](../../README.md#instalación). Desde `unit-2/practice-07`:
 
-## Estructura (MVC)
+```bash
+# Java
+cd java
+javac -encoding UTF-8 -d build $(find src -name "*.java")
+java -cp build Main
+
+# Python
+cd ../python
+python -m src.main --grafico ../resultados/error_vs_n.png
+python -m pytest        # pruebas
+
+# Tabla comparativa de ambos lenguajes
+cd ..
+python scripts/comparar_resultados.py
+```
+
+Los dos programas aceptan `--tamanos 1000 10000` y `--semilla 2026`.
+
+## Estructura
 
 ```text
 practice-07/
 ├── python/
-│   ├── src/
-│   │   ├── modelo.py        Modelo: GeneradorJava + ExperimentoMonteCarlo
-│   │   ├── vista.py         Vista: tabla de consola, CSV y gráfico
-│   │   ├── controlador.py   Controlador: orquesta modelo y vistas
-│   │   └── main.py          Punto de entrada (argparse)
+│   ├── src/        modelo.py, vista.py, controlador.py y main.py
 │   └── tests/
-│       └── test_modelo.py   Pruebas del modelo
-├── java/
-│   ├── src/
-│   │   ├── modelo/          ExperimentoMonteCarlo, ResultadoExperimento
-│   │   ├── vista/           VistaConsola, ExportadorCsv
-│   │   ├── controlador/     ExperimentoControlador
-│   │   ├── verificacion/    VerificacionMonteCarlo
-│   │   └── Main.java        Punto de entrada
-│   └── build/               Clases compiladas
-├── resultados/              CSV, gráficos y tabla comparativa
-├── scripts/
-│   └── comparar_resultados.py
-└── README.md
+├── java/src/       modelo, vista, controlador, verificacion y Main
+├── scripts/        une los resultados de Python y Java
+└── resultados/     CSV, tabla comparativa y gráfica
 ```
 
-| Rol MVC | Responsabilidad |
-|---|---|
-| **Modelo** | Generador pseudoaleatorio y experimento Monte Carlo (cálculo de `Nc`, estimación y error). No conoce la salida. |
-| **Vista** | Presenta resultados: tabla de consola, exportación CSV y gráfico. |
-| **Controlador** | Coordina la ejecución para cada `N`, registra el tiempo y entrega los resultados a la vista. |
+## Resultados
 
-## Cómo ejecutar
+| N | π estimado | Error absoluto | Python (s) | Java (s) |
+|---|---|---|---|---|
+| 1 000 | 3.088000 | 0.053593 | 0.0007 | 0.00004 |
+| 10 000 | 3.141200 | 0.000393 | 0.0075 | 0.0004 |
+| 100 000 | 3.134360 | 0.007233 | 0.0746 | 0.0042 |
+| 1 000 000 | 3.140140 | 0.001453 | 0.7543 | 0.0395 |
 
-### Python
+![Error según N](resultados/error_vs_n.png)
 
-```bash
-cd python
-python -m src.main                          # valores por defecto
-python -m src.main --tamanos 1000 10000     # tamaños personalizados
-python -m src.main --semilla 2026 --csv ../resultados/resultados_python.csv
-python -m src.main --grafico ../resultados/error_vs_n.png   # requiere matplotlib
-```
+Las estimaciones son iguales en ambos lenguajes. Los tiempos son los registrados en el informe y cambian en cada ejecución. El error tiende a bajar al aumentar `N`, pero puede subir en una ejecución concreta, como con 100 000 puntos.
 
-Pruebas:
-
-```bash
-cd python
-python tests/test_modelo.py     # o: pytest tests/
-```
-
-### Java
-
-```bash
-cd java
-javac -encoding UTF-8 -d build $(find src -name "*.java")
-java -cp build Main                                    # valores por defecto
-java -cp build Main --tamanos 1000 10000 --semilla 2026
-```
-
-### Tabla comparativa
-
-```bash
-python scripts/comparar_resultados.py
-```
-
-Genera `resultados/tabla_comparativa.md` con las columnas de la guía
-(N, π estimado, Error, Tiempo Python, Tiempo Java) y verifica que ambas
-implementaciones generaron la misma secuencia.
-
-## Variables registradas
-
-- Estimación de π.
-- Error absoluto (`|π estimado − π real|`).
-- Tiempo de ejecución en Python.
-- Tiempo de ejecución en Java.
-
-## Nota
-
-El criterio de evaluación de la guía menciona "modelo M/M/1" por error de
-copia: el modelo de esta práctica es el método de Monte Carlo para estimar π.
+> La rúbrica de la guía menciona un modelo M/M/1 por error; esta práctica trata sobre Monte Carlo.

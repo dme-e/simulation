@@ -51,7 +51,7 @@ def main() -> None:
 
 
 def print_results(results: list[dict]) -> None:
-    header = "Hora  |   H   |   N   |  Tf  |   I   | Estado"
+    header = "Hora  |  H   |  N   |  Tf  |   I   | Estado"
     separator = "-" * len(header)
     print(header)
     print(separator)

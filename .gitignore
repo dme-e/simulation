@@ -1,4 +1,22 @@
+# Entornos, cachés y compilados
 .venv/
+venv/
 __pycache__/
 *.pyc
+.pytest_cache/
+build/
+*.class
+
+# Archivos locales de herramientas
 .atl/
+odd/
+.vscode/
+.idea/
+
+# Se publican los informes (APE_XX), no las guías del docente ni los Word
+*.pdf
+!APE_*.pdf
+*.docx
+
+# Copia local del repositorio grupal; la versión del portafolio está en practice-10
+unit-2/practice-010/

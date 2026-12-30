@@ -11,6 +11,7 @@ from src.view.visualization import Visualization
 
 
 OUTPUT_DIR = Path(__file__).resolve().parent.parent / "output"
+RATES = (-0.20, -0.10, 0.0, 0.10, 0.15, 0.20)
 
 
 def main() -> None:
@@ -41,8 +42,15 @@ def main() -> None:
     visualization.show_comparison(results, DEFAULT_CONFIG, save_path=save_path)
     print(f"\nGráfica comparativa guardada en: {save_path}")
 
+    # Influence of r: decline (r < 0), constant (r = 0) and growth (r > 0)
+    curves = controller.run_rates(RATES)
+    print("\nInfluencia de r (modelo determinista, t=6):")
+    for r, points in curves.items():
+        print(f"  r = {r:+.2f} : {points[-1]['poblacion']:>10.2f}")
+    rates_path = OUTPUT_DIR / "influencia_r.png"
+    visualization.show_rates(curves, save_path=rates_path)
+    print(f"\nGráfica de tasas guardada en: {rates_path}")
+
 
 if __name__ == "__main__":
     main()
-
-# Run command: python -m src.main

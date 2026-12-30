@@ -1,103 +1,66 @@
-# Simulación - Prácticas
+# Portafolio de Simulación
 
-Repositorio de las prácticas de la asignatura **Simulación** (ciclo 5, Carrera de Computación).
+Prácticas (APE) de la asignatura **Simulación**, quinto ciclo, Carrera de Computación, Universidad Nacional de Loja.
 
-Cada práctica está organizada como un proyecto independiente con código fuente, pruebas (donde aplica) y un `README.md` propio. Los proyectos siguen una organización **MVC** simple y, cuando el problema lo permite, usan el patrón **Strategy** para separar variantes de un mismo modelo.
+**Estudiante:** Doménica Anahí Rojas Curimilma  
+**Docente:** José O. Guamán Q.
 
----
+## Prácticas
 
-## Estructura del repositorio
+Cada carpeta contiene el código, un README con las instrucciones y el informe en PDF.
 
-```text
-.
-├── unit-1/
-│   ├── practice-01/   Modelo matemático de predicción de lluvia (Python)
-│   ├── practice-02/   Comparación de modelos de crecimiento poblacional (Python)
-│   ├── practice-03/   Simulación de cola M/M/1 con SimPy (Python)
-│   └── practice-04/   Modelo epidemiológico SIR en Java y NetLogo
-├── unit-2/
-│   └── (pendiente)
-├── unit-3/
-│   └── (pendiente)
-├── .venv/             Entorno virtual compartido para las prácticas en Python
-└── README.md          Este archivo
-```
-
----
-
-## Prácticas implementadas
-
-| Práctica | Tema | Tecnología | Patrones / principios |
+| N.º | Tema | Lenguaje | Informe |
 |---|---|---|---|
-| `unit-1/practice-01` | Predicción de lluvia con humedad, nubosidad y temperatura | Python, Matplotlib | MVC, Strategy, SOLID |
-| `unit-1/practice-02` | Comparación de modelos determinístico, discreto, estocástico y continuo | Python, NumPy, Matplotlib | MVC, Strategy, SOLID |
-| `unit-1/practice-03` | Simulación de una cola M/M/1 | Python, SimPy, Matplotlib | MVC, SOLID |
-| `unit-1/practice-04` | Modelo epidemiológico SIR | Java, NetLogo | MVC |
+| [01](unit-1/practice-01) | Modelo matemático de predicción de lluvia | Python, Java | [PDF](unit-1/practice-01/APE_01_DOMENICA_ROJAS.pdf) |
+| [02](unit-1/practice-02) | Modelos determinístico, discreto, estocástico y continuo | Python | [PDF](unit-1/practice-02/APE_02_DOMENICA_ROJAS.pdf) |
+| [03](unit-1/practice-03) | Cola M/M/1 con SimPy | Python | [PDF](unit-1/practice-03/APE_03_DOMENICA_ROJAS.pdf) |
+| [04](unit-1/practice-04) | Modelo epidemiológico SIR | Java, NetLogo | [PDF](unit-1/practice-04/APE_04_DOMENICA_ROJAS.pdf) |
+| [05](unit-2/practice-05) | Generador Congruencial Lineal | Python, Java | [PDF](unit-2/practice-05/APE_05_DOMENICA_ROJAS.pdf) |
+| [06](unit-2/practice-06) | Pruebas Chi-cuadrado y Kolmogorov-Smirnov | Python, Java | [PDF](unit-2/practice-06/APE_06_DOMENICA_ROJAS.pdf) |
+| [07](unit-2/practice-07) | Estimación de π con Monte Carlo | Python, Java | [PDF](unit-2/practice-07/APE_07_DOMENICA_ROJAS.pdf) |
+| [08](unit-2/practice-08) | Transformada Inversa | Python | [PDF](unit-2/practice-08/APE_08_DOMENICA_ROJAS.pdf) |
+| [09](unit-2/practice-09) | Aceptación-rechazo de Von Neumann | Python | [PDF](unit-2/practice-09/APE_09_DOMENICA_ROJAS.pdf) |
+| [10](unit-2/practice-10) | Distribuciones de probabilidad | Python | [PDF](unit-2/practice-10/APE_10_DOMENICA_ROJAS.pdf) |
 
----
+## Instalación
 
-## Entorno virtual
-
-La mayoría de las prácticas en Python pueden usar el entorno virtual compartido en la raíz:
+Se necesita Python 3.11 o superior y, para las prácticas con Java, un JDK 21 (la 04 funciona desde el JDK 11). Un solo entorno virtual sirve para todas las prácticas en Python.
 
 ```bash
+git clone https://github.com/dme-e/simulation.git
+cd simulation
+python3 -m venv .venv
 source .venv/bin/activate
+pip install -r requirements.txt
 ```
 
-Si la práctica tiene su propio `.venv/`, se indica en su `README.md` interno.
+En Windows el entorno se activa con `.venv\Scripts\activate`. Los comandos `javac` de los README usan `find`, así que ahí conviene ejecutarlos en Git Bash.
 
----
+## Ejecución rápida
 
-## Cómo ejecutar cada práctica
-
-### Practice-01 (Python)
+Con el entorno activado y desde la raíz del repositorio. Los paréntesis hacen que la terminal vuelva a la raíz al terminar.
 
 ```bash
-cd unit-1/practice-01
-python -m src.main          # ejecuta la simulación y guarda las gráficas
-python -m pytest tests/ -v  # ejecuta las pruebas
+(cd unit-1/practice-01 && python -m src.main)
+(cd unit-1/practice-02 && python -m src.main)
+(cd unit-1/practice-03 && python main.py)
+(cd unit-1/practice-04 && javac -encoding UTF-8 -d build $(find src -name "*.java") && java -cp build Main)
+(cd unit-2/practice-05/python && python -m src.main)
+(cd unit-2/practice-06/python && python -m src.main)
+(cd unit-2/practice-07/python && python -m src.main)
+(cd unit-2/practice-08 && python main.py)
+(cd unit-2/practice-09 && python main.py)
+(cd unit-2/practice-10 && python main.py)
 ```
 
-### Practice-02 (Python)
+Las prácticas 01, 05, 06 y 07 tienen también una versión en Java; sus comandos están en el README de cada una.
 
-```bash
-cd unit-1/practice-02
-python -m src.main          # compara los cuatro modelos de crecimiento
-python -m pytest tests/ -v  # ejecuta las pruebas
-```
+## Organización del código
 
-### Practice-03 (Python + SimPy)
+Todas las prácticas siguen la arquitectura **modelo-vista-controlador**:
 
-```bash
-cd unit-1/practice-03
-python main.py              # ejecuta los tres escenarios M/M/1
-```
+- **Modelo:** datos, fórmulas y simulación.
+- **Vista:** tablas, gráficas y archivos de salida.
+- **Controlador:** ejecuta el modelo y entrega los resultados a la vista.
 
-### Practice-04 (Java + NetLogo)
-
-```bash
-cd unit-1/practice-04
-javac -encoding UTF-8 --release 11 -d build \
-  src/Main.java src/modelo/*.java src/vista/*.java \
-  src/controlador/*.java src/verificacion/*.java
-java -cp build Main
-java -ea -cp build verificacion.VerificacionSIR
-```
-
-NetLogo lee los CSV generados por Java desde `netlogo/`.
-
----
-
-## Convenciones
-
-- **MVC**: separación clara entre modelo, vista y controlador.
-- **Strategy**: cuando una práctica necesita varias variantes de un cálculo, cada variante es una clase pequeña que implementa una interfaz común.
-- **SOLID**: clases con una sola responsabilidad, configuración inmutable con validación, y dependencia de abstracciones.
-- **Tests**: las prácticas 01 y 02 incluyen pruebas con `pytest`.
-- **Datos y figuras**: los archivos CSV y las imágenes generadas por los programas se conservan cuando la guía los solicita como entregables. Los documentos PDF, fuentes LaTeX y plantillas de informe no se versionan.
-
----
-
-## Autor
-
-Doménica Anahí Rojas Curimilma
+Los experimentos usan semillas fijas, por lo que los resultados numéricos se pueden repetir. Solo cambian los tiempos de ejecución.

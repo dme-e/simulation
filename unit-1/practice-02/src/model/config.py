@@ -10,7 +10,7 @@ class SimulationConfig:
 
     Attributes:
         P0: Initial population.
-        r: Growth rate.
+        r: Growth rate (negative values mean population decline).
         sigma: Noise standard deviation for stochastic model.
         dt: Time step for Euler continuous model.
         tiempo: Total simulation time (number of periods).
@@ -28,8 +28,8 @@ class SimulationConfig:
         """Validate all configuration parameters."""
         if self.P0 <= 0:
             raise ValueError(f"P0 must be positive, got {self.P0}")
-        if self.r < 0:
-            raise ValueError(f"r must be non-negative, got {self.r}")
+        if self.r <= -1:
+            raise ValueError(f"r must be greater than -1, got {self.r}")
         if self.sigma < 0:
             raise ValueError(f"sigma must be non-negative, got {self.sigma}")
         if self.dt <= 0:
